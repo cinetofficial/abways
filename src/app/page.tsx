@@ -43,7 +43,7 @@ export default function Home() {
           className="pointer-events-none absolute! inset-0 -z-[5]"
         />
         <div className="absolute -bottom-44 -left-40 -z-10 size-[360px] rounded-full border-[40px] border-yellow/15" aria-hidden />
-        <Container className="grid items-center gap-12 pb-16 lg:grid-cols-[1.1fr_1fr] lg:pb-20">
+        <Container className="grid items-center gap-10 pb-16 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:pb-20">
           <div>
             <Eyebrow light className="rise text-yellow!">
               {site.category}
@@ -66,7 +66,7 @@ export default function Home() {
               </Button>
             </div>
           </div>
-          <div className="relative mx-auto w-full max-w-[560px]">
+          <div className="relative order-first mx-auto w-full max-w-[560px] lg:order-none">
             <div className="glass rise rounded-[28px] p-5 [animation-delay:.2s] sm:p-7">
               <HeroVisual />
             </div>

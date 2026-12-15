@@ -196,15 +196,21 @@ export function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-navy pb-20 pt-32 text-white sm:pb-24 sm:pt-36">
-      <div className="grid-lines absolute inset-0 -z-10" aria-hidden />
-      <div className="glow absolute inset-0 -z-10" aria-hidden />
-      <Ambient tone="dark" />
-      <div className="absolute -right-24 top-16 -z-10 hidden size-[420px] rounded-full border-[48px] border-orange/90 lg:block" aria-hidden />
-      <span className="absolute right-[26%] top-[62%] -z-10 hidden size-10 rotate-45 bg-yellow lg:block" aria-hidden />
+    <section className="relative isolate overflow-hidden rounded-b-[36px] bg-navy pb-20 pt-32 text-white sm:rounded-b-[56px] sm:pb-24 sm:pt-36">
+      {/* Backdrop: deep gradient, aurora glows, a perspective grid that fades out */}
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_0%_0%,#20234a_0%,#15172D_45%,#0f1024_100%)]" aria-hidden />
+      <div className="ph-aurora absolute -right-[10%] -top-[30%] -z-10 size-[780px] rounded-full opacity-70 blur-[110px]" aria-hidden />
+      <div className="absolute -bottom-40 -left-24 -z-10 size-[460px] rounded-full bg-orange/20 blur-[120px]" aria-hidden />
+      <div className="absolute bottom-0 left-1/3 -z-10 size-[340px] rounded-full bg-[#3b3f8a]/40 blur-[110px]" aria-hidden />
+      <div
+        className="grid-lines absolute inset-0 -z-10 [mask-image:radial-gradient(75%_70%_at_70%_40%,#000_10%,transparent_75%)]"
+        aria-hidden
+      />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-px bg-gradient-to-r from-transparent via-orange/60 to-transparent" aria-hidden />
+      <HeroOrbit />
       <Container>
         <Breadcrumbs items={crumbs} />
-        <div className="mt-10 max-w-3xl">
+        <div className="mt-10 max-w-3xl lg:max-w-[min(48rem,58%)]">
           {eyebrow && <Eyebrow light>{eyebrow}</Eyebrow>}
           <h1 className="rise mt-4 text-[2.6rem] font-bold leading-[1.04] tracking-[-0.03em] sm:text-6xl lg:text-[4.25rem]">
             {accentLast(title)}
@@ -214,6 +220,68 @@ export function PageHero({
         </div>
       </Container>
     </section>
+  );
+}
+
+/** Decorative glass orbit on the right of inner-page heroes. */
+function HeroOrbit() {
+  const chips = [
+    { label: "Launch", cls: "left-[-6%] top-[18%]", dot: "bg-orange", delay: "0s" },
+    { label: "Grow", cls: "right-[-4%] top-[44%]", dot: "bg-yellow", delay: "-2s" },
+    { label: "Scale", cls: "bottom-[10%] left-[8%]", dot: "bg-white", delay: "-4s" },
+  ];
+  return (
+    <div
+      className="pointer-events-none absolute right-[max(2rem,calc((100vw-1320px)/2+1rem))] top-1/2 -z-10 hidden size-[440px] -translate-y-[42%] lg:block xl:size-[480px]"
+      aria-hidden
+    >
+      {/* rings */}
+      <svg viewBox="0 0 480 480" className="absolute inset-0 size-full">
+        <defs>
+          <linearGradient id="ph-ring" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#FFC928" />
+            <stop offset=".5" stopColor="#FF762E" />
+            <stop offset="1" stopColor="#FF762E" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <circle cx="240" cy="240" r="228" fill="none" stroke="rgb(255 255 255 / .07)" />
+        <circle cx="240" cy="240" r="168" fill="none" stroke="rgb(255 255 255 / .08)" strokeDasharray="2 8" />
+        <circle cx="240" cy="240" r="108" fill="none" stroke="rgb(255 255 255 / .1)" />
+        <g className="ph-spin origin-center [animation-duration:28s]">
+          <circle cx="240" cy="240" r="228" fill="none" stroke="url(#ph-ring)" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="300 1133" />
+        </g>
+        <g className="ph-spin origin-center [animation-direction:reverse] [animation-duration:20s]">
+          <circle cx="240" cy="240" r="168" fill="none" stroke="url(#ph-ring)" strokeWidth="2" strokeLinecap="round" strokeDasharray="160 896" />
+        </g>
+      </svg>
+
+      {/* orbiting points */}
+      <div className="ph-spin absolute inset-0 [animation-duration:28s]">
+        <span className="absolute left-1/2 top-[2.5%] size-3.5 -translate-x-1/2 rounded-full bg-yellow shadow-[0_0_18px_4px_rgb(255_201_40/0.6)]" />
+      </div>
+      <div className="ph-spin absolute inset-[15%] [animation-direction:reverse] [animation-duration:20s]">
+        <span className="absolute bottom-[1%] left-1/2 size-3 -translate-x-1/2 rounded-full bg-orange shadow-[0_0_16px_4px_rgb(255_118_46/0.65)]" />
+      </div>
+
+      {/* core */}
+      <div className="absolute inset-[30%] grid place-items-center rounded-full border border-white/15 bg-white/[0.06] shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_30px_80px_-20px_rgb(0_0_0/0.6)] backdrop-blur-xl">
+        <span className="absolute inset-[14%] rounded-full bg-[radial-gradient(circle_at_35%_30%,#FFC928,#FF762E_55%,#b8431a)] opacity-90 shadow-[0_0_60px_10px_rgb(255_118_46/0.35)]" />
+        <span className="absolute inset-[14%] rounded-full bg-[radial-gradient(circle_at_30%_25%,rgb(255_255_255/0.55),transparent_40%)]" />
+        <Sparkles className="relative size-10 text-navy" strokeWidth={2.2} />
+      </div>
+
+      {/* glass chips */}
+      {chips.map((c) => (
+        <span
+          key={c.label}
+          className={`blob-float absolute flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-[13px] font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.15),0_14px_30px_-12px_rgb(0_0_0/0.6)] backdrop-blur-md ${c.cls}`}
+          style={{ animationDelay: c.delay }}
+        >
+          <span className={`size-2 rounded-full ${c.dot}`} />
+          {c.label}
+        </span>
+      ))}
+    </div>
   );
 }
 

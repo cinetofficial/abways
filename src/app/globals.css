@@ -535,3 +535,28 @@ p {
     animation: none;
   }
 }
+
+/* Inner-page hero: slow aurora + orbit rotation */
+.ph-aurora {
+  background: conic-gradient(from 200deg, rgb(255 118 46 / 0.55), rgb(255 201 40 / 0.35), rgb(59 63 138 / 0.5), rgb(255 118 46 / 0.55));
+  animation: ph-spin 40s linear infinite;
+}
+.ph-spin {
+  transform-box: fill-box;
+  animation: ph-spin 24s linear infinite;
+}
+svg .ph-spin {
+  transform-origin: 240px 240px;
+  transform-box: view-box;
+}
+@keyframes ph-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph-aurora,
+  .ph-spin {
+    animation: none;
+  }
+}
