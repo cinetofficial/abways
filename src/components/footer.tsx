@@ -55,7 +55,7 @@ export function Footer() {
           <div className="flex flex-col gap-3 border-b border-white/10 py-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
               <Link href="/" aria-label="ABWAYS home">
-                <Logo />
+                <Logo variant="light" className="h-7" />
               </Link>
               <span className="hidden h-5 w-px bg-white/20 sm:block" aria-hidden />
               <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/55">

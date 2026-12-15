@@ -2,17 +2,21 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import Image from "next/image";
 import { caseStudySlots } from "@/lib/content";
+import { casePhotos } from "@/lib/images";
+import { demoCases } from "@/lib/demo";
 
-// Structure only: every value is a marked placeholder until a client approves real figures.
+// Demo case studies (see lib/demo.ts). Replace with real, client-approved stories before launch.
 export function CaseShowcase() {
   const [i, setI] = useState(0);
   const reduce = useReducedMotion();
   const slot = caseStudySlots[i];
+  const c = demoCases[slot.industry];
   const rows = [
-    ["Business challenge", "Summarise the core business problem the client faced, in two or three sentences."],
-    ["Strategy", "Explain the growth strategy ABWAYS defined and why it fit this business."],
-    ["Execution", "Describe the campaigns, systems and creative delivered, and over what period."],
+    ["Business challenge", c.challenge],
+    ["Strategy", c.strategy],
+    ["Execution", c.execution],
   ];
 
   return (
@@ -46,20 +50,18 @@ export function CaseShowcase() {
             transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
             className="grid lg:grid-cols-[1fr_1.15fr]"
           >
-            <div className="hatch-dark relative grid min-h-[260px] place-items-center p-6">
+            <div className="relative min-h-[260px] overflow-hidden">
+              <Image src={casePhotos[slot.industry].src} alt={casePhotos[slot.industry].alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+              <span className="absolute inset-0 bg-gradient-to-t from-navy/55 via-transparent to-transparent" aria-hidden />
               <span className="absolute left-5 top-5 rounded-md bg-yellow px-2 py-1 text-[12px] font-semibold text-navy">{slot.industry}</span>
-              <span className="text-[13px] text-white/60">Project image or campaign visual</span>
             </div>
             <div className="p-7 sm:p-9">
-              <h3 className="flex items-center gap-3 text-2xl font-bold text-navy">
-                Client name
-                <span className="rounded bg-orange/15 px-2 py-0.5 text-[11px] font-semibold text-orange-ink">Placeholder</span>
-              </h3>
+              <h3 className="text-2xl font-bold text-navy">{c.client}</h3>
               <dl className="mt-6 space-y-4">
                 {rows.map(([k, v]) => (
                   <div key={k} className="grid gap-1 sm:grid-cols-[150px_1fr] sm:gap-4">
                     <dt className="text-sm font-semibold text-navy">{k}</dt>
-                    <dd className="text-[15px] italic text-charcoal/55">{v}</dd>
+                    <dd className="text-[15px] leading-relaxed text-charcoal/75">{v}</dd>
                   </div>
                 ))}
                 <div className="grid gap-2 sm:grid-cols-[150px_1fr] sm:gap-4">
@@ -74,14 +76,13 @@ export function CaseShowcase() {
                 </div>
               </dl>
               <ul className="mt-7 grid grid-cols-3 gap-3">
-                {[1, 2, 3].map((m) => (
-                  <li key={m} className="rounded-xl border border-orange/25 bg-orange/[0.06] p-4">
-                    <span className="block font-display text-2xl font-bold text-navy/30">—</span>
-                    <span className="mt-1 block text-[12.5px] text-charcoal/60">Result metric {m}</span>
+                {c.outcomes.map((o) => (
+                  <li key={o} className="rounded-xl border border-orange/25 bg-orange/[0.06] p-4">
+                    <span className="grid size-7 place-items-center rounded-full bg-orange text-[13px] font-bold text-white" aria-hidden>✓</span>
+                    <span className="mt-2 block text-[13px] font-semibold leading-snug text-navy">{o}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-[12.5px] text-charcoal/50">Results will show verified figures only, added with client approval.</p>
             </div>
           </motion.div>
         </AnimatePresence>

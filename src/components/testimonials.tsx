@@ -2,16 +2,13 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { avatarPhotos } from "@/lib/images";
+import { demoTestimonials } from "@/lib/demo";
 
-// Only genuine, client-approved testimonials may be added here.
-// Until then each slot is an explicitly marked placeholder showing the required fields.
-const slots = [1, 2, 3].map((n) => ({
-  id: n,
-  quote: "Client testimonial goes here. Use the client's own words, with their approval, on the business result they experienced working with ABWAYS.",
-  name: "Client name",
-  role: "Designation, Company name",
-}));
+// Demo testimonials (see lib/demo.ts). Replace with genuine, client-approved quotes before launch.
+const slots = demoTestimonials.map((t, n) => ({ id: n + 1, ...t }));
 
 export function TestimonialCarousel() {
   const [i, setI] = useState(0);
@@ -54,15 +51,16 @@ export function TestimonialCarousel() {
               aria-hidden={n !== i}
               className={`card w-[80%] shrink-0 p-7 transition-opacity duration-500 sm:p-9 ${n === i ? "opacity-100" : "opacity-50"}`}
             >
-              <div className="flex items-start justify-between">
-                <Quote className="size-9 fill-orange text-orange" aria-hidden />
-                <span className="rounded border border-line px-2 py-0.5 text-[11px] text-charcoal/50">Testimonial placeholder {t.id}</span>
-              </div>
-              <blockquote className="mt-5 font-display text-xl leading-snug text-charcoal/45 sm:text-2xl">{t.quote}</blockquote>
+              <Quote className="size-9 fill-orange text-orange" aria-hidden />
+              <blockquote className="mt-5 font-display text-xl leading-snug text-navy sm:text-2xl">{t.quote}</blockquote>
               <div className="mt-8 flex items-center gap-3 border-t border-line pt-5">
-                <span className="grid size-11 place-items-center rounded-full border border-dashed border-charcoal/30 text-[10px] text-charcoal/50">
-                  Photo
-                </span>
+                <Image
+                  src={avatarPhotos[n % avatarPhotos.length].src}
+                  alt=""
+                  width={44}
+                  height={44}
+                  className="size-11 rounded-full object-cover ring-2 ring-white"
+                />
                 <span>
                   <span className="block font-semibold text-navy">{t.name}</span>
                   <span className="block text-[13px] text-charcoal/55">{t.role}</span>

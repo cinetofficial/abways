@@ -8,53 +8,6 @@ const GridLines = () => (
   </g>
 );
 
-export function HeroGraphic() {
-  const bars = [
-    { x: 70, y: 350, h: 120, fill: "#2A2D4D", cap: "rgba(255,255,255,.28)" },
-    { x: 148, y: 300, h: 170, fill: "#2A2D4D", cap: "rgba(255,255,255,.28)" },
-    { x: 226, y: 255, h: 215, fill: "#2A2D4D", cap: "#FFC928" },
-    { x: 304, y: 200, h: 270, fill: "#FFC928" },
-    { x: 382, y: 140, h: 330, fill: "#FF762E" },
-  ];
-  const tags = [
-    { cx: 135, cy: 405, ty: 343, label: "Launch", d: "1s" },
-    { cx: 300, cy: 270, ty: 208, label: "Grow", d: "1.35s" },
-    { cx: 468, cy: 112, ty: 50, label: "Scale", d: "1.7s" },
-  ];
-  return (
-    <svg viewBox="0 0 560 520" className="h-auto w-full" role="img" aria-label="Rising bars and a growth curve passing through Launch, Grow and Scale">
-      <circle className="spin-slow" cx="300" cy="280" r="228" fill="none" stroke="rgba(255,255,255,.12)" strokeDasharray="2 10" />
-      <circle cx="300" cy="280" r="160" fill="none" stroke="rgba(255,255,255,.08)" />
-      <path d="M560 520 L560 360 A160 160 0 0 0 400 520 Z" fill="#FF762E" />
-      <rect x="44" y="40" width="46" height="46" fill="#FFC928" transform="rotate(12 67 63)" />
-      {bars.map((b, i) => (
-        <g key={b.x}>
-          <rect className="grow" x={b.x} y={b.y} width="52" height={b.h} fill={b.fill} style={{ animationDelay: `${i * 0.15}s` }} />
-          {b.cap && <rect className="grow" x={b.x} y={b.y} width="52" height="6" fill={b.cap} style={{ animationDelay: `${i * 0.15}s` }} />}
-        </g>
-      ))}
-      <line x1="40" y1="470" x2="540" y2="470" stroke="rgba(255,255,255,.3)" />
-      <path
-        className="draw"
-        d="M30 440 C 140 430, 170 360, 230 330 S 330 250, 380 200 S 470 90, 540 60"
-        fill="none"
-        stroke="#FF762E"
-        strokeWidth="6"
-        strokeLinecap="round"
-      />
-      {tags.map((t) => (
-        <g key={t.label} className="rise" style={{ animationDelay: t.d }}>
-          <circle cx={t.cx} cy={t.cy} r="15" fill="#15172D" stroke="#FFC928" strokeWidth="5" />
-          <rect x={t.cx - 46} y={t.ty} width="92" height="34" rx="6" fill="#fff" />
-          <text x={t.cx} y={t.ty + 23} textAnchor="middle" fontFamily="var(--font-grotesk), sans-serif" fontWeight="700" fontSize="16" fill="#15172D">
-            {t.label}
-          </text>
-        </g>
-      ))}
-    </svg>
-  );
-}
-
 const industryArt: Record<string, React.ReactNode> = {
   "real-estate": (
     <g>

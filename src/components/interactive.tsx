@@ -71,7 +71,8 @@ export function Spotlight() {
   useEffect(() => {
     if (window.matchMedia("(pointer: coarse)").matches) return;
     const onMove = (e: PointerEvent) => {
-      const el = (e.target as Element | null)?.closest<HTMLElement>(".card, .glass, .glass-ink");
+      if (!(e.target instanceof Element)) return;
+      const el = e.target.closest<HTMLElement>(".card, .glass, .glass-ink");
       if (!el) return;
       const r = el.getBoundingClientRect();
       el.style.setProperty("--mx", `${e.clientX - r.left}px`);

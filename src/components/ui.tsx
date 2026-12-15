@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, ChevronRight, Plus } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, Plus, Sparkles } from "lucide-react";
 import { cta } from "@/lib/site";
 import { Magnetic } from "./interactive";
 
@@ -47,7 +47,12 @@ export function TextLink({ href, children, light = false }: { href: string; chil
 
 /** Eyebrow with the orange diamond. */
 export function Eyebrow({ children, light = false, className = "" }: { children: React.ReactNode; light?: boolean; className?: string }) {
-  return <p className={`eyebrow ${light ? "text-white/75" : "text-charcoal/70"} ${className}`}>{children}</p>;
+  return (
+    <p className={`pill-label ${light ? "pill-label-dark" : ""} ${className}`}>
+      <Sparkles className="size-3.5 shrink-0 text-orange" aria-hidden />
+      {children}
+    </p>
+  );
 }
 
 // Kept for older call sites.
@@ -74,7 +79,7 @@ export function SectionHead({
     <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
       <div className="max-w-3xl">
         <Eyebrow light={light}>{label}</Eyebrow>
-        <h2 className={`h-sec mt-4 ${light ? "text-white" : "text-navy"}`}>{title}</h2>
+        <h2 className={`h-sec mt-5 ${light ? "text-white" : "text-navy"}`}>{gradLast(title)}</h2>
         {text && <p className={`mt-5 max-w-2xl text-lg leading-relaxed ${light ? "text-white/70" : "text-charcoal/70"}`}>{text}</p>}
       </div>
       {aside && <div className="shrink-0">{aside}</div>}
@@ -98,7 +103,7 @@ export function SectionHeading({
   return (
     <div className="max-w-3xl">
       {eyebrow && <Eyebrow light={light}>{eyebrow}</Eyebrow>}
-      <h2 className={`mt-4 text-3xl font-bold leading-[1.08] sm:text-4xl ${light ? "text-white" : "text-navy"}`}>{title}</h2>
+      <h2 className={`mt-5 font-display text-3xl font-bold leading-[1.06] tracking-[-0.03em] sm:text-[40px] ${light ? "text-white" : "text-navy"}`}>{gradLast(title)}</h2>
       {text && <p className={`mt-4 text-lg leading-relaxed ${light ? "text-white/70" : "text-charcoal/70"}`}>{text}</p>}
     </div>
   );
@@ -115,15 +120,15 @@ export function IconTile({
   size?: "sm" | "md" | "lg";
 }) {
   const t = {
-    dark: "bg-navy text-orange",
-    orange: "bg-orange text-navy",
-    soft: "bg-orange/10 text-orange-ink",
-    glass: "bg-white/10 text-yellow ring-1 ring-white/15",
+    dark: "bg-gradient-to-br from-navy to-navy-3 text-yellow shadow-[0_10px_22px_-10px_rgb(21_23_45/0.6)]",
+    orange: "bg-gradient-to-br from-orange to-[#ff9a5c] text-white shadow-[0_10px_22px_-10px_rgb(255_118_46/0.8)]",
+    soft: "bg-gradient-to-br from-yellow to-[#ffdc6b] text-navy shadow-[0_10px_22px_-10px_rgb(201_150_0/0.6)]",
+    glass: "bg-white/10 text-yellow ring-1 ring-white/20 backdrop-blur",
   }[tone];
   const s = {
-    sm: "size-10 rounded-[10px] [&>svg]:size-[18px]",
-    md: "size-12 rounded-xl [&>svg]:size-5",
-    lg: "size-[68px] rounded-[14px] [&>svg]:size-7",
+    sm: "size-10 rounded-full [&>svg]:size-[18px]",
+    md: "size-12 rounded-full [&>svg]:size-5",
+    lg: "size-[68px] rounded-full [&>svg]:size-7",
   }[size];
   return (
     <span className={`grid shrink-0 place-items-center transition-transform duration-300 group-hover:-rotate-6 ${t} ${s}`}>
@@ -213,19 +218,38 @@ export function PageHero({
 }
 
 /** Soft colour fields behind a section, so glass cards have something to frost. */
-export function Ambient({ tone = "light" }: { tone?: "light" | "white" | "dark" | "orange" }) {
+export function Ambient({ tone = "light", cubes = false }: { tone?: "light" | "white" | "dark" | "orange"; cubes?: boolean }) {
   const set = {
     light: ["bg-orange/25", "bg-yellow/30", "bg-orange/15"],
     white: ["bg-yellow/25", "bg-orange/18", "bg-yellow/15"],
     dark: ["bg-orange/25", "bg-yellow/12", "bg-[#3b3f8a]/35"],
     orange: ["bg-yellow/60", "bg-white/25", "bg-[#ff5a1f]/60"],
   }[tone];
-  return (
-    <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
+  const layer = (
+    <div
+      className={`pointer-events-none absolute inset-0 -z-10 overflow-hidden ${
+        tone === "light" || tone === "white" ? "[mask-image:linear-gradient(to_bottom,transparent,#000_18%,#000_82%,transparent)]" : ""
+      }`}
+      aria-hidden
+    >
       <span className={`blob -left-24 top-10 size-[380px] ${set[0]}`} />
       <span className={`blob -right-20 top-1/3 size-[440px] ${set[1]} [animation-delay:-6s]`} />
       <span className={`blob bottom-0 left-1/3 size-[320px] ${set[2]} [animation-delay:-12s]`} />
+      {(tone === "light" || tone === "white") && (
+        <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_0%_10%,rgb(255_118_46/0.1),transparent_70%),radial-gradient(50%_45%_at_100%_0%,rgb(255_201_40/0.14),transparent_70%),radial-gradient(55%_60%_at_85%_100%,rgb(42_45_77/0.08),transparent_70%)]" />
+      )}
     </div>
+  );
+  return (
+    <>
+      {layer}
+      {cubes && (
+        <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
+          <GlassCube className="left-[2%] top-14 hidden size-14 rotate-12 md:block" />
+          <GlassCube className="bottom-16 right-[2.5%] hidden size-16 -rotate-12 [animation-delay:-6s] md:block" />
+        </div>
+      )}
+    </>
   );
 }
 
@@ -235,23 +259,25 @@ export function Section({
   className = "",
   id,
   ambient = true,
+  cubes = false,
 }: {
   children: React.ReactNode;
   tone?: "light" | "white" | "dark" | "orange";
   className?: string;
   id?: string;
   ambient?: boolean;
+  cubes?: boolean;
 }) {
   const bg = {
     light: "bg-offwhite",
-    white: "bg-white",
+    white: "bg-offwhite",
     dark: "bg-navy text-white",
     orange: "bg-orange text-navy",
   }[tone];
   return (
     <section id={id} className={`band relative isolate overflow-hidden ${bg} ${className}`}>
       {tone === "dark" && <div className="grid-lines absolute inset-0 -z-10" aria-hidden />}
-      {ambient && <Ambient tone={tone} />}
+      {ambient && <Ambient tone={tone} cubes={cubes} />}
       <Container>{children}</Container>
     </section>
   );
@@ -338,5 +364,30 @@ export function CheckList({ items, light = false }: { items: readonly string[]; 
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Colours the last word of a string heading with the orange→yellow gradient. */
+export function gradLast(title: React.ReactNode) {
+  if (typeof title !== "string") return title;
+  const m = title.match(/^(.*\s)?(\S+?)([.!?]?)$/);
+  if (!m) return title;
+  const [, head = "", word, punct] = m;
+  return (
+    <>
+      {head}
+      <span className="text-grad">{word}</span>
+      {punct && <span className="text-orange">{punct}</span>}
+    </>
+  );
+}
+
+/** Floating frosted cube used as decoration on light sections. */
+export function GlassCube({ className = "" }: { className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={`blob-float pointer-events-none absolute rounded-[22%] border border-white/80 bg-[linear-gradient(135deg,rgb(255_255_255/0.85),rgb(255_201_40/0.35)_55%,rgb(255_118_46/0.35))] shadow-[inset_0_1px_0_rgb(255_255_255),inset_-6px_-8px_16px_rgb(255_118_46/0.25),0_18px_36px_-14px_rgb(21_23_45/0.4)] backdrop-blur-md ${className}`}
+    />
   );
 }

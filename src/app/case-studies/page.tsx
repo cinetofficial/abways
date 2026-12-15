@@ -37,7 +37,7 @@ export default function CaseStudiesPage() {
         <SectionHead
           label="Showcase"
           title="From business challenge to verified result."
-          text="Three editable showcase slots. Each tells the story from business challenge to verified result."
+          text="Growth stories told from the business challenge, through the strategy, to the outcome."
         />
         <div className="mt-12">
           <CaseShowcase />

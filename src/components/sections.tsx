@@ -12,7 +12,7 @@ export function ApproachSection({ tone = "dark" }: { tone?: "dark" | "light" }) 
     <Section tone={dark ? "dark" : "light"}>
       <Eyebrow light={dark}>Our approach</Eyebrow>
       <h2 className={`h-sec mt-4 max-w-3xl ${dark ? "" : "text-navy"}`}>
-        From business challenge to <span className={dark ? "text-orange" : "mark"}>measurable growth.</span>
+        From business challenge to <span className="text-grad">measurable growth</span><span className="text-orange">.</span>
       </h2>
       <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {approach.map((s, n) => {
@@ -48,8 +48,8 @@ export function WhySection() {
       <span className="absolute bottom-24 right-[8%] -z-10 size-32 rotate-12 bg-yellow/70" aria-hidden />
       <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
         <div>
-          <p className="eyebrow text-navy before:bg-navy!">Why ABWAYS</p>
-          <h2 className="h-sec mt-4 text-navy">More than an agency. Your growth partner.</h2>
+          <Eyebrow>Why ABWAYS</Eyebrow>
+          <h2 className="h-sec mt-5 text-navy">More than an agency. Your growth partner.</h2>
         </div>
         <p className="border-l-2 border-navy pl-5 font-display text-xl font-semibold leading-snug text-navy sm:text-2xl">{site.promise}</p>
       </div>

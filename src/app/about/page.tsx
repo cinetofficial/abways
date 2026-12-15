@@ -1,6 +1,9 @@
+import Image from "next/image";
+import { teamPhotos } from "@/lib/images";
+import { demoTeam } from "@/lib/demo";
 import type { Metadata } from "next";
 import { ArrowUpRight, ChartLine, Compass, Workflow } from "lucide-react";
-import { Button, CTASection, Eyebrow, IconTile, PageHero, Placeholder, Section, SectionHead } from "@/components/ui";
+import { Button, CTASection, Eyebrow, IconTile, PageHero, Section, SectionHead } from "@/components/ui";
 import { Reveal } from "@/components/interactive";
 import { ApproachSection, WhySection } from "@/components/sections";
 import { growthOS } from "@/lib/services";
@@ -49,7 +52,6 @@ export default function AboutPage() {
               We bring together strategic consulting, creative marketing, performance marketing and AI-powered growth systems, and we
               connect every activity to one growth plan.
             </p>
-            <Placeholder label="Full founding story to be supplied" />
           </div>
         </div>
       </Section>
@@ -120,14 +122,16 @@ export default function AboutPage() {
 
       {/* TEAM */}
       <Section tone="light">
-        <SectionHead label="Leadership & team" title="The people behind the work." aside={<Placeholder label="Names, roles and photographs to be supplied" />} />
+        <SectionHead label="Leadership & team" title="The people behind the work." />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {["Founder / Director", "Leadership", "Team", "Team"].map((r, i) => (
+          {demoTeam.map((m, i) => (
             <div key={i} className="card overflow-hidden">
-              <div className="hatch aspect-[4/5]" />
+              <div className="relative aspect-[4/5]">
+                <Image src={teamPhotos[i].src} alt={teamPhotos[i].alt} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
+              </div>
               <div className="p-5">
-                <p className="font-semibold text-navy">Name</p>
-                <p className="text-[14px] text-charcoal/60">{r}</p>
+                <p className="font-semibold text-navy">{m.name}</p>
+                <p className="text-[14px] text-charcoal/60">{m.role}</p>
               </div>
             </div>
           ))}

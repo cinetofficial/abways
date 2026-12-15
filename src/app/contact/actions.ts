@@ -1,5 +1,7 @@
 "use server";
 
+import { sendEnquiryEmails } from "@/lib/mail/send";
+
 export type EnquiryState = {
   ok: boolean;
   message?: string;
@@ -56,17 +58,22 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
     leadStatus: "new",
   };
 
-  // CRM lead capture: set CRM_WEBHOOK_URL to forward leads to your CRM.
-  const hook = process.env.CRM_WEBHOOK_URL;
-  try {
-    if (hook) {
+  // Deliver the lead: email the team (and confirm to the visitor), and forward to a CRM if one is set.
+  // The enquiry counts as received if at least one delivery succeeds.
+  const results = await Promise.allSettled([
+    sendEnquiryEmails(lead),
+    (async () => {
+      const hook = process.env.CRM_WEBHOOK_URL;
+      if (!hook) return "skipped";
       const res = await fetch(hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead) });
       if (!res.ok) throw new Error(`CRM responded ${res.status}`);
-    } else {
-      console.info("[enquiry] CRM_WEBHOOK_URL not set — lead received:", lead.enquiryType, lead.company);
-    }
-  } catch (e) {
-    console.error("[enquiry] failed to forward lead", e);
+      return "sent";
+    })(),
+  ]);
+  const [mail, crm] = results;
+  for (const r of results) if (r.status === "rejected") console.error("[enquiry] delivery failed", r.reason);
+  const delivered = (mail.status === "fulfilled") || (crm.status === "fulfilled" && crm.value === "sent");
+  if (!delivered) {
     return { ok: false, values, message: "Something went wrong sending your enquiry. Please try again shortly." };
   }
 

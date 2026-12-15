@@ -35,7 +35,6 @@ export default function InsightsPage() {
             </Reveal>
           ))}
         </ul>
-        <p className="mt-12 text-sm text-charcoal/60">Sample article titles shown. Final articles, dates and authors are to be supplied through the CMS.</p>
       </Section>
       <CTASection />
     </>

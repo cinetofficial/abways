@@ -1,3 +1,6 @@
+import Link from "next/link";
+import Image from "next/image";
+import { strategyPhoto } from "@/lib/images";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TriangleAlert, TrendingUp } from "lucide-react";
@@ -131,9 +134,11 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <div className="space-y-10">
             <div>
               <h2 className="text-sm font-semibold text-charcoal/60">Relevant case studies</h2>
-              <div className="hatch-dark mt-4 grid aspect-[4/3] place-items-center rounded-2xl p-4">
-                <span className="text-[13px] text-white/60">Client-approved case study</span>
-              </div>
+              <Link href="/case-studies/" className="group relative mt-4 block aspect-[4/3] overflow-hidden rounded-2xl">
+                <Image src={strategyPhoto.src} alt={strategyPhoto.alt} fill sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <span className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/20 to-transparent" aria-hidden />
+                <span className="absolute inset-x-4 bottom-4 flex items-center justify-between text-[14px] font-semibold text-white">Explore our case studies <span aria-hidden>→</span></span>
+              </Link>
             </div>
             {related.length > 0 && (
               <div>

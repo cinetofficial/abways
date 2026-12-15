@@ -1,15 +1,21 @@
 import { ArrowRight } from "lucide-react";
-import { Ambient, Button, Container, CTASection, Eyebrow, IconTile, Placeholder, Section, SectionHead } from "@/components/ui";
+import { Ambient, Button, Container, CTASection, Eyebrow, IconTile, Section, SectionHead } from "@/components/ui";
 import { GrowthOSDiagram } from "@/components/growth-os";
 import { Magnetic, Reveal } from "@/components/interactive";
 import { TestimonialCarousel } from "@/components/testimonials";
 import { CaseShowcase } from "@/components/case-showcase";
-import { HeroGraphic } from "@/components/illustrations";
-import { AuditCard, IndustryCard, InsightCard, ObjectiveCard, PillarCard } from "@/components/cards";
+import Image from "next/image";
+import { industryPhotos } from "@/lib/images";
+import { HeroVisual } from "@/components/hero-visual";
+import { PrismCarousel } from "@/components/prism-carousel";
+import { SilkHeadline } from "@/components/silk-headline";
+import GlowCursor from "@/components/GlowCursor/GlowCursor";
+import { AuditCard, InsightCard, ObjectiveCard, PillarCard } from "@/components/cards";
 import { pillars } from "@/lib/services";
 import { ApproachSection, WhySection } from "@/components/sections";
+import { TrustSection } from "@/components/trust-section";
 import { challenges, industries, insightDrafts, objectives } from "@/lib/content";
-import { icons } from "@/lib/icons";
+import { icons, industryIcons } from "@/lib/icons";
 import { cta, site } from "@/lib/site";
 import Link from "next/link";
 
@@ -23,16 +29,32 @@ export default function Home() {
         <div className="grid-lines absolute inset-0 -z-10" aria-hidden />
         <div className="glow absolute inset-0 -z-10" aria-hidden />
         <Ambient tone="dark" />
+        {/* Cursor light trail: fresh yellow cooling to orange, under the content */}
+        <GlowCursor
+          color="#FFC928"
+          secondaryColor="#FF762E"
+          intensity={1.2}
+          trailWidth={3}
+          linger={1.4}
+          glow={1.2}
+          clickBurst
+          theme="dark"
+          quality="medium"
+          className="pointer-events-none absolute! inset-0 -z-[5]"
+        />
         <div className="absolute -bottom-44 -left-40 -z-10 size-[360px] rounded-full border-[40px] border-yellow/15" aria-hidden />
         <Container className="grid items-center gap-12 pb-16 lg:grid-cols-[1.1fr_1fr] lg:pb-20">
           <div>
             <Eyebrow light className="rise text-yellow!">
               {site.category}
             </Eyebrow>
-            <h1 className="mt-6 font-display text-[2.9rem] font-bold uppercase leading-[0.98] tracking-[-0.02em] sm:text-7xl lg:text-[5.2rem]">
-              <span className="rise block [animation-delay:.05s]">Beyond marketing.</span>
-              <span className="rise block text-orange [animation-delay:.18s]">Into business growth.</span>
-            </h1>
+            <SilkHeadline
+              className="mt-6 font-display text-[2.9rem] font-bold uppercase leading-[0.98] tracking-[-0.02em] sm:text-7xl lg:text-[5.2rem]"
+              lines={[
+                { text: "Beyond marketing.", delay: ".05s" },
+                { text: "Into business growth.", className: "text-orange", delay: ".18s" },
+              ]}
+            />
             <p className="rise mt-7 font-display text-xl font-bold uppercase tracking-wide text-yellow [animation-delay:.3s]">{site.tagline}</p>
             <p className="rise mt-5 max-w-xl text-lg leading-relaxed text-white/75 [animation-delay:.38s]">{site.description}</p>
             <div className="rise mt-9 flex flex-wrap gap-3 [animation-delay:.46s]">
@@ -45,16 +67,10 @@ export default function Home() {
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-[560px]">
-            <div className="glass rise rounded-[28px] p-4 [animation-delay:.2s] sm:p-6">
-              <HeroGraphic />
+            <div className="glass rise rounded-[28px] p-5 [animation-delay:.2s] sm:p-7">
+              <HeroVisual />
             </div>
-            <div className="glass rise absolute -left-4 top-[40%] hidden rounded-2xl px-4 py-3 [animation-delay:.9s] sm:block lg:-left-12">
-              <p className="text-[11px] uppercase tracking-[0.14em] text-white/55">Growth OS</p>
-              <p className="font-display text-lg font-bold text-white">
-                5 stages <span className="text-orange">·</span> 1 system
-              </p>
-            </div>
-            <div className="glass rise absolute -bottom-5 right-6 hidden items-center gap-3 rounded-2xl px-4 py-3 [animation-delay:1.1s] sm:flex">
+            <div className="glass rise absolute -top-6 right-8 hidden items-center gap-3 rounded-2xl bg-navy/60 px-4 py-3 [animation-delay:1.1s] sm:flex">
               <span className="grid size-9 place-items-center rounded-xl bg-orange font-display text-sm font-bold text-navy">5</span>
               <span className="text-[13px] leading-tight text-white/80">
                 Service pillars,
@@ -78,36 +94,7 @@ export default function Home() {
       </section>
 
       {/* TRUST */}
-      <section className="relative isolate overflow-hidden bg-offwhite py-16 sm:py-20">
-        <Ambient />
-        <Container>
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-            <h2 className="h-sec text-navy sm:text-[40px]!">
-              Built for businesses
-              <br /> that want to grow.
-            </h2>
-            <p className="max-w-sm text-sm text-charcoal/60">Client logos appear here once permissions are confirmed. Each tile is an editable placeholder.</p>
-          </div>
-          <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <li key={i} className="card grid h-24 place-items-center transition-colors hover:border-orange/50">
-                <Placeholder label={`Client logo ${i + 1}`} />
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8 flex flex-wrap items-center gap-2">
-            <span className="mr-2 text-sm text-charcoal/60">Industries we work with</span>
-            {industries.map((i) => (
-              <Link key={i.slug} href={`/industries/${i.slug}/`} className="chip transition-colors hover:border-orange hover:text-orange-ink">
-                {i.title}
-              </Link>
-            ))}
-          </div>
-          <p className="mt-8 text-sm text-charcoal/60">
-            Part of <span className="font-semibold text-navy">{site.parent.name}</span>, working in technology since {site.parent.since}.
-          </p>
-        </Container>
-      </section>
+      <TrustSection />
 
       {/* CHALLENGE */}
       <Section tone="white">
@@ -115,7 +102,7 @@ export default function Home() {
           <div className="lg:sticky lg:top-28 lg:self-start">
             <Eyebrow>The growth challenge</Eyebrow>
             <h2 className="h-sec mt-4 text-navy">
-              Good businesses deserve <span className="mark">better growth.</span>
+              Good businesses deserve <span className="text-grad">better growth</span><span className="text-orange">.</span>
             </h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-charcoal/70">
               Growing a business takes more than running ads or posting on social media. It requires a connected strategy across
@@ -129,11 +116,11 @@ export default function Home() {
             {challenges.map((c, n) => (
               <Reveal as="li" i={n} key={c.title}>
                 <div className="card card-hover group h-full p-6">
-                  <div className="flex items-start justify-between">
-                    <IconTile icon={icons[c.icon]} tone="soft" size="sm" />
-                    <span className="text-[12px] text-charcoal/40">Challenge {n + 1}</span>
-                  </div>
-                  <h3 className="mt-5 text-lg font-bold leading-snug text-navy">{c.title}</h3>
+                  <IconTile icon={icons[c.icon]} tone={(["dark", "orange", "soft"] as const)[n % 3]} />
+                  <p className={`mt-5 text-[11.5px] font-bold uppercase tracking-[0.18em] ${["text-navy", "text-orange-ink", "text-[#9a6b00]"][n % 3]}`}>
+                    Challenge 0{n + 1}
+                  </p>
+                  <h3 className="mt-1.5 font-display text-lg font-bold leading-snug text-navy">{c.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-charcoal/65">{c.text}</p>
                 </div>
               </Reveal>
@@ -143,7 +130,7 @@ export default function Home() {
       </Section>
 
       {/* SERVICES */}
-      <Section tone="light">
+      <Section tone="light" cubes>
         <SectionHead
           label="Our services"
           title="Everything your business needs to grow."
@@ -174,7 +161,7 @@ export default function Home() {
         <Container>
           <Eyebrow light>ABWAYS Growth OS</Eyebrow>
           <h2 className="h-sec mt-4 max-w-3xl">
-            A smarter system for <span className="text-orange">business growth.</span>
+            A smarter system for <span className="text-grad">business growth</span><span className="text-orange">.</span>
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/70">
             Growth doesn&apos;t happen by chance. It happens when the right strategy, marketing and systems work together.
@@ -195,7 +182,7 @@ export default function Home() {
         <ul className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {objectives.map((o, n) => (
             <Reveal as="li" i={n} key={o.label}>
-              <ObjectiveCard o={o} />
+              <ObjectiveCard o={o} n={n} />
             </Reveal>
           ))}
         </ul>
@@ -212,13 +199,31 @@ export default function Home() {
             </Button>
           }
         />
-        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
-          {industries.map((ind, n) => (
-            <Reveal as="li" i={n} key={ind.slug} className={n < 2 ? "lg:col-span-3" : "lg:col-span-2"}>
-              <IndustryCard i={ind} large={n < 2} />
-            </Reveal>
-          ))}
-        </ul>
+        <div className="mt-14">
+          <PrismCarousel
+            label="Industries we serve"
+            items={industries.map((ind) => {
+              const Icon = industryIcons[ind.slug];
+              return {
+                key: ind.slug,
+                href: `/industries/${ind.slug}/`,
+                title: ind.title,
+                text: ind.short,
+                cta: "See growth plays",
+                art: (
+                  <Image
+                    src={industryPhotos[ind.slug].src}
+                    alt={industryPhotos[ind.slug].alt}
+                    fill
+                    sizes="(min-width: 640px) 540px, 78vw"
+                    className="object-cover"
+                  />
+                ),
+                icon: Icon ? <Icon className="size-5 text-orange" aria-hidden /> : null,
+              };
+            })}
+          />
+        </div>
       </Section>
 
       {/* CASE STUDIES */}
@@ -226,7 +231,7 @@ export default function Home() {
         <SectionHead
           label="Featured case studies"
           title="Strategy in action. Growth in motion."
-          text="Three editable showcase slots. Each tells the story from business challenge to verified result."
+          text="Growth stories told from the business challenge, through the strategy, to the outcome."
           aside={
             <Button href="/case-studies/" variant="line">
               Case studies
@@ -243,9 +248,11 @@ export default function Home() {
       <WhySection />
 
       {/* TESTIMONIALS */}
-      <Section tone="light">
+      <Section tone="light" cubes>
         <Eyebrow>Testimonials</Eyebrow>
-        <h2 className="h-sec mt-4 max-w-3xl text-navy">Don&apos;t just take our word for it.</h2>
+        <h2 className="h-sec mt-5 max-w-3xl text-navy">
+          Don&apos;t just take our <span className="text-grad">word for it</span><span className="text-orange">.</span>
+        </h2>
         <div className="mt-4">
           <TestimonialCarousel />
         </div>
@@ -256,7 +263,6 @@ export default function Home() {
         <SectionHead
           label="Insights & resources"
           title="Ideas that move businesses forward."
-          aside={<p className="max-w-xs text-sm text-charcoal/55">Sample article titles shown. Final articles, dates and authors are to be supplied.</p>}
         />
         <ul className="mt-14 grid gap-8 md:grid-cols-3">
           {insightDrafts.map((a, n) => (
