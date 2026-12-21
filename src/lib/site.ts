@@ -24,10 +24,9 @@ export const site = {
     hours: "[Business hours — to be provided]",
   },
   social: [
-    { label: "LinkedIn", href: "#" },
-    { label: "Instagram", href: "#" },
-    { label: "Facebook", href: "#" },
-    { label: "YouTube", href: "#" },
+    
+    { label: "Instagram", href: "https://www.instagram.com/naturaavya/" },
+    { label: "Facebook", href: "https://www.facebook.com/naturaavya" },
   ],
 } as const;
 

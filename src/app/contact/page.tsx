@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const details = [
-    ["Email", "Official email", Mail],
-    ["Phone", "Official phone", Phone],
-    ["Office", "Office address", MapPin],
-    ["Hours", "Business hours", Clock],
+    ["Email", "info@cinet.in", Mail],
+    ["Phone", "+91 97780 60211", Phone],
+    ["Office", "622, Behera Sahi, Near Golap Resort, infront of Kanchanvilla Apartment, Nayapalli, Bhubaneswar - 751012", MapPin],
+    ["Hours", "9.30AM - 6.30PM", Clock],
   ] as const;
   return (
     <>
