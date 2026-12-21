@@ -44,7 +44,7 @@ export default function ContactPage() {
                     <div>
                       <dt className="text-[13px] text-charcoal/55">{k}</dt>
                       <dd>
-                        <Placeholder label={`${v} to be provided`} />
+                        <Placeholder label={`${v}`} />
                       </dd>
                     </div>
                   </div>

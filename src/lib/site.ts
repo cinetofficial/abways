@@ -18,13 +18,13 @@ export const site = {
   relationship: "ABWAYS is a Business Growth Agency brand of CINET IT Solutions Pvt. Ltd.",
   // PLACEHOLDERS — replace with official, approved contact details.
   contact: {
-    email: "[Official email — to be provided]",
-    phone: "[Official phone — to be provided]",
-    address: "[Office address — to be provided]",
-    hours: "[Business hours — to be provided]",
+    email: "[Official email — info@cinet.in]",
+    phone: "[Official phone — +91 97780 60211]",
+    address: "[Office address — 622, Behera Sahi, Near Golap Resort, infront of Kanchanvilla Apartment, Nayapalli, Bhubaneswar - 751012]",
+    hours: "[Business hours — 9.30AM - 6.30PM]",
   },
   social: [
-    
+
     { label: "Instagram", href: "https://www.instagram.com/naturaavya/" },
     { label: "Facebook", href: "https://www.facebook.com/naturaavya" },
   ],
